@@ -1,0 +1,25 @@
+# Virtual Environment
+venv/
+
+# Environment Variables
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Uploaded Files
+data/uploads/*
+
+# Keep uploads folder
+!data/uploads/.gitkeep
+
+# ChromaDB
+vector_db/chroma.sqlite3
+vector_db/*/

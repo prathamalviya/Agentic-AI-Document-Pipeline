@@ -1,0 +1,14 @@
+streamlit
+groq
+chromadb
+sentence-transformers
+langchain
+python-dotenv
+pypdf
+python-docx
+python-pptx
+pandas
+openpyxl
+pillow
+pytesseract
+pdf2image

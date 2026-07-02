@@ -1,388 +1,188 @@
 # 🤖 Agentic AI Document Processing Pipeline
+An end-to-end **Agentic AI Document Processing Pipeline** that automates document ingestion, text extraction, semantic retrieval, and question answering using a multi-agent architecture, Retrieval-Augmented Generation (RAG), ChromaDB, and multiple Large Language Models (Llama, Mistral, and Qwen).
 
-An intelligent **Agentic AI Document Processing Pipeline** built using Python, Streamlit, ChromaDB, and open-source Large Language Models (Llama, Mistral, and Qwen).
+## Features
+- Multi-Agent Architecture
+- Universal Document Processing
+- Supports PDF, DOCX, TXT, CSV, Excel, PPT, and Images
+- OCR for image-based documents
+- Automatic document chunking
+- Embedding generation
+- ChromaDB vector database
+- Retrieval-Augmented Generation (RAG)
+- Multi-LLM Routing (Llama, Mistral, Qwen)
+- Prompt Management
+- Response Validation
+- Streamlit Web Interface
 
-The system uses multiple autonomous AI agents that collaborate to automatically ingest, validate, extract, index, retrieve, and summarize information from different document formats.
+# 📸 Application Screenshots
 
----
+## 1. Home Page
+The application starts with a clean interface where users can upload documents for processing.
+![Home Page](assets/home_page.png)
 
-# 🚀 Features
+## 2. Document Upload & Processing
+The pipeline automatically performs:
+- Document upload
+- Text extraction
+- Document chunking
+- Embedding generation
+- ChromaDB storage
+![Upload Pipeline](assets/upload_pipeline.png)
 
-✅ Multi-Agent Architecture
+## 3. Document Preview
+After extraction, the document content is displayed for verification before querying.
+![Document Preview](assets/document_preview.png)
 
-- Ingestion Agent
-- Extraction Agent
-- Routing Agent
-- Validation Agent
-- RAG Agent
+## 4. Question Answering
+Users can ask natural language questions about the uploaded document.
+![Question Answering](assets/qa_response.png)
 
-✅ Supports Multiple Document Types
+## 5. Structured JSON Output
+The system extracts structured information from documents such as:
+- Name
+- Email
+- Phone Number
+- Skills
+- Organizations
+- Dates
 
-- PDF
-- DOCX
-- TXT
-- CSV
-- Images (OCR Ready)
+and returns it as JSON.
+![Structured Output](assets/structured_output.png)
 
-✅ Retrieval-Augmented Generation (RAG)
-
-✅ Chroma Vector Database
-
-✅ Semantic Search
-
-✅ Open Source LLM Support
-
-- Llama
-- Mistral
-- Qwen
-
-✅ Prompt Engineering
-
-✅ Streamlit User Interface
-
-✅ Modular Project Structure
-
----
-
-# 📂 Project Structure
+## Project Architecture
 
 ```
-AGENTIC-AI-DOC-PIPELINE
+                    User
+                      │
+                      ▼
+              Streamlit Interface
+                      │
+                      ▼
+             Supervisor Agent
+                      │
+ ┌────────────┬──────────────┬──────────────┐
+ ▼            ▼              ▼              ▼
+Routing   Retrieval     Prompt Manager  Validation
+Agent      Agent             │            Agent
+                │             ▼
+                │      Llama / Mistral / Qwen
+                └─────────────┬──────────────
+                              ▼
+                         Final Response
+```
+
+## Folder Structure
+
+Agentic-AI-Document-Pipeline/
 │
 ├── agents/
-│   ├── ingestion_agent.py
-│   ├── extraction_agent.py
-│   ├── rag_agent.py
-│   ├── routing_agent.py
-│   └── validation_agent.py
-│
-├── benchmark/
-│   └── model_evaluator.py
-│
+├── llms/
+├── prompts/
+├── utils/
+├── vector_db/
+├── tests/
 ├── data/
 │   └── uploads/
 │
-├── llms/
-│   ├── llama.py
-│   ├── mistral.py
-│   └── qwen.py
-│
-├── prompts/
-│   ├── extraction_prompt.py
-│   ├── summary_prompt.py
-│   └── validation_prompt.py
-│
-├── utils/
-│   ├── file_loader.py
-│   └── text_chunker.py
-│
-├── vector_db/
-│   └── chroma_store.py
-│
 ├── app.py
 ├── requirements.txt
-├── .env
-└── README.md
+├── README.md
+├── .gitignore
+└── .env.example
 ```
 
----
+## Technologies Used
 
-# 🏗️ System Architecture
-
-```
-             User Uploads Document
-                     │
-                     ▼
-          Ingestion Agent
-                     │
-                     ▼
-          Routing Agent
-                     │
-       ┌─────────────┴─────────────┐
-       ▼                           ▼
-Extraction Agent          Validation Agent
-       │                           │
-       └─────────────┬─────────────┘
-                     ▼
-              Text Chunking
-                     │
-                     ▼
-           Embedding Generation
-                     │
-                     ▼
-             Chroma Vector Store
-                     │
-                     ▼
-                 RAG Agent
-                     │
-                     ▼
-              Open Source LLM
-                     │
-                     ▼
-          AI Generated Response
-```
-
----
-
-# 🧠 AI Agents
-
-## 📥 Ingestion Agent
-
-Responsible for:
-
-- Detecting uploaded files
-- Loading documents
-- Preparing documents for processing
-
----
-
-## 📄 Extraction Agent
-
-Extracts textual information from
-
-- PDF
-- DOCX
-- TXT
-- Images (OCR)
-
----
-
-## 🧭 Routing Agent
-
-Determines
-
-- File type
-- Processing workflow
-- Appropriate extraction strategy
-
----
-
-## ✅ Validation Agent
-
-Ensures
-
-- Successful extraction
-- Document integrity
-- Quality checks
-- Missing content detection
-
----
-
-## 🔍 RAG Agent
-
-Responsible for
-
-- Embedding generation
-- Semantic retrieval
-- Context creation
-- Sending retrieved context to the LLM
-
----
-
-# 🤖 Supported LLMs
-
-The application supports interchangeable open-source models.
-
-- Llama
+- Python
+- Streamlit
+- Groq API
+- Llama 3
 - Mistral
 - Qwen
-
-Each model is isolated in the **llms/** directory for easy extension.
-
----
-
-# 🗂️ Vector Database
-
-The project uses
-
-**ChromaDB**
-
-Features
-
-- Stores embeddings
-- Semantic similarity search
-- Fast retrieval
-- Persistent storage
+- ChromaDB
+- Sentence Transformers
+- LangChain
+- OCR (Tesseract)
+- Pandas
+- OpenPyXL
 
 ---
 
-# 📦 Technologies Used
+## Installation
 
-| Technology | Purpose |
-|------------|---------|
-| Python | Backend |
-| Streamlit | Web Application |
-| ChromaDB | Vector Database |
-| Sentence Transformers | Embeddings |
-| LangChain | RAG Components |
-| Hugging Face | Embedding Models |
-| Groq API | LLM Inference |
-| PyPDF | PDF Parsing |
-| python-docx | DOCX Parsing |
-| Pillow | Image Processing |
-| pytesseract | OCR |
-| Pandas | Data Processing |
-
----
-
-# ⚙️ Installation
-
-## Clone Repository
+Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/Agentic-AI-Doc-Pipeline.git
-
-cd Agentic-AI-Doc-Pipeline
+git clone https://github.com/YOUR_USERNAME/Agentic-AI-Document-Pipeline.git
 ```
 
----
+Move into the project
 
-## Create Virtual Environment
+```bash
+cd Agentic-AI-Document-Pipeline
+```
+
+Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment
 
 Mac/Linux
 
 ```bash
-python3 -m venv venv
-
 source venv/bin/activate
 ```
 
 Windows
 
 ```bash
-python -m venv venv
-
 venv\Scripts\activate
 ```
 
----
-
-## Install Requirements
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## Configure Environment Variables
-
 Create a `.env` file
 
-```env
+```text
 GROQ_API_KEY=your_api_key
 ```
 
----
-
-## Run
+Run the application
 
 ```bash
 streamlit run app.py
 ```
 
----
 
-# 🔄 Workflow
+## Supported File Types
+- PDF
+- DOCX
+- TXT
+- CSV
+- XLSX
+- PPTX
+- PNG
+- JPG
+- JPEG
 
-```
-Upload Document
 
-↓
 
-Ingestion Agent
-
-↓
-
-Routing Agent
-
-↓
-
-Extraction Agent
-
-↓
-
-Validation Agent
-
-↓
-
-Chunk Text
-
-↓
-
-Generate Embeddings
-
-↓
-
-Store in ChromaDB
-
-↓
-
-Retrieve Relevant Context
-
-↓
-
-LLM Processing
-
-↓
-
-Final Response
-```
-
----
-
-# 💬 Example Questions
-
-- Summarize this document.
-- Extract key information.
-- List important dates.
-- Find contact details.
-- Generate a concise summary.
-- Explain this document.
-- What are the main findings?
-- Retrieve specific sections.
-
----
-
-# 📊 Benchmarking
-
-The project includes a benchmarking module for evaluating different LLMs.
-
-Current supported evaluation:
-
-- Response Quality
-- Accuracy
-- Latency
-- Model Comparison
-
----
-
-# 📈 Future Improvements
-
-- Multi-document chat
+## Future Improvements
+- LangGraph-based multi-agent orchestration
 - Hybrid Search (BM25 + Vector Search)
-- Agent Memory
-- Citation Generation
-- PDF Highlighting
-- FastAPI Backend
-- Docker Deployment
-- Kubernetes Deployment
-- Multi-modal LLM Support
-- Knowledge Graph Generation
+- Conversation Memory
+- Document Classification
+- Metadata Extraction
+- Report Generation (PDF/DOCX)
+- Docker Support
+- GitHub Actions CI/CD
+- Evaluation Dashboard
 
----
-
-# 🎯 Applications
-
-- Resume Analysis
-- Enterprise Search
-- Healthcare Records
-- Legal Documents
-- Financial Reports
-- Research Papers
-- HR Documents
-- Insurance Claims
-- Invoice Processing
-- Contract Analysis
-
----

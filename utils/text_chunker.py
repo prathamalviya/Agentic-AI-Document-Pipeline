@@ -1,4 +1,4 @@
-from langchain.text.splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 class TextChunker:
     def split(self,text):
         splitter=RecursiveCharacterTextSplitter(
